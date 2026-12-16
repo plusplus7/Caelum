@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caelum · Flight atlas</title>
+<link rel="stylesheet" href="__BASE__atlas.css">
+<link rel="preload" href="__BASE__atlas.js" as="script">
+<script src="__BASE__locale.js"></script>
+</head>
+<body>
+<header class="pending">
+  <div class="brand"><svg viewBox="0 0 48 48" width="43" height="43" aria-hidden="true"><circle cx="24" cy="24" r="17"/><ellipse cx="24" cy="24" rx="24" ry="8" transform="rotate(-34 24 24)"/><circle class="dot" cx="38" cy="11" r="3"/></svg><h1>Caelum</h1></div>
+  <span data-zh="飞行地图">Flight atlas</span>
+  <button id="language" lang="zh-CN">简体中文</button>
+</header>
+<main>
+  <div id="problem" role="alert" hidden><h2 id="failure" data-zh="暂时无法加载飞行地图">Atlas unavailable</h2><p id="recovery" data-zh="请检查网络或重新验证 v2 数据及里程。">Check your connection or verify the v2 build and distances.</p><button id="retry" aria-labelledby="retry failure recovery" data-zh="重试">Try again</button></div>
+  <div id="loading">
+    <p role="status" lang="en">Loading atlas…</p>
+    <p role="status" lang="zh-CN">正在加载飞行地图…</p>
+  </div>
+  <div id="announce" aria-live="polite" aria-atomic="true" class="sr"></div>
+  <div id="selectionStatus" role="status" class="sr"></div>
+  <div id="app" hidden>
+    <section aria-label="Filters" data-zh-label="筛选条件" id="filters">
+      <label><span data-zh="年份">Year</span><select id="year"></select></label>
+      <label><span data-zh="航空公司">Airline</span><select id="airline"></select></label>
+      <label><span data-zh="机场">Airport</span><select id="airport"></select></label>
+      <button id="reset" data-zh="重置筛选">Reset filters</button>
+    </section>
+    <dl id="totals" aria-label="Filtered totals" data-zh-label="筛选结果统计"></dl>
+    <section id="mapKey" aria-label="Map key" data-zh-label="地图图例" hidden>
+      <span><b aria-hidden="true">→</b><span data-zh="箭头示意飞行方向">Flight direction · indicative</span></span>
+      <span><i class="outline" aria-hidden="true"></i><span data-zh="已选航班">Selected flight</span></span>
+      <div id="weight">
+        <div><label for="width" data-zh="线宽">Line width</label><span id="measure" aria-hidden="true"></span></div>
+        <input type="range" min="1" max="4" step="0.25" value="1.5" id="width">
+        <button id="normal" aria-label="Reset line width" data-zh-label="重置线宽">↺</button>
+      </div>
+      <label id="edge"><input type="checkbox" id="casing" checked><span data-zh="深色描边">Dark outline</span></label>
+      <span id="oneCarrier" hidden></span>
+      <details id="carrierKey" hidden>
+        <summary><span id="samples" aria-hidden="true"></span><span id="keyTitle"></span></summary>
+        <ul id="keyItems"></ul>
+      </details>
+    </section>
+    <div class="workspace">
+      <p id="mapNotice" role="status" hidden data-zh="地图暂不可用，请在下方列表查看航班。">Map unavailable. Explore flights in the list below.</p>
+      <section id="chart" class="chart" aria-label="Route map" data-zh-label="航线地图">
+        <canvas id="map" tabindex="-1" aria-label="Indicative direction arrows. Select a flight in the list for details." data-zh-label="箭头仅作方向示意。请在航班列表中选择航班查看详情。"></canvas>
+        <div class="tabs" role="group" aria-label="Map projection" data-zh-label="地图投影"><button id="globe" aria-pressed="true" data-zh="3D 地球">3D globe</button><button id="flat" aria-pressed="false" data-zh="2D 地图">2D map</button></div>
+        <div class="tools"><button id="plus" aria-label="Zoom in" data-zh-label="放大">+</button><button id="minus" aria-label="Zoom out" data-zh-label="缩小">−</button><button id="home" aria-label="Recenter map" data-zh-label="地图复位">⌖</button></div>
+      </section>
+      <section class="ledger" aria-labelledby="routes">
+        <div class="ticketHead"><h2 id="routes"><span data-zh="航班">Flights</span> <span id="number"></span></h2><button type="button" class="pauseCarrier" aria-pressed="false" aria-label="Pause airline scrolling" data-zh-label="暂停航司滚动"></button></div>
+        <div id="detail" hidden><button id="close" aria-label="Close flight details" data-zh-label="关闭航班详情">×</button><div id="summary"></div></div>
+        <p id="empty" hidden></p>
+        <nav id="flightPages"></nav>
+        <ol id="list"></ol>
+      </section>
+    </div>
+    <section id="chooser" aria-labelledby="choices" hidden>
+      <button id="cancel" data-zh="取消">Cancel</button>
+      <div class="ticketHead"><h2 id="choices" data-zh="选择重叠的航班">Choose a flight</h2><button type="button" class="pauseCarrier" aria-pressed="false" aria-label="Pause choice scrolling" data-zh-label="暂停候选航司滚动"></button></div>
+      <nav id="pickPages"></nav>
+      <ol id="picks"></ol>
+    </section>
+    <div class="mileage">
+      <h2 id="groupTitle" data-zh="分组里程">Distance by group</h2>
+      <details id="groups">
+        <summary aria-labelledby="groupTitle groupCount"><span id="groupCount"></span></summary>
+        <div class="ordering">
+          <label for="groupOrder" data-zh="排序">Sort by</label>
+          <select id="groupOrder">
+            <option value="year-desc" data-zh="出发年份 · 从新到旧">Departure year · newest first</option>
+            <option value="year-asc" data-zh="出发年份 · 从旧到新">Departure year · oldest first</option>
+            <option value="count-desc" data-zh="班次 · 从多到少">Flight count · highest first</option>
+            <option value="count-asc" data-zh="班次 · 从少到多">Flight count · lowest first</option>
+          </select>
+        </div>
+        <span id="sortStatus" aria-live="polite" aria-atomic="true" class="sr"></span>
+        <nav id="groupPages"></nav>
+        <ol id="sums"></ol>
+      </details>
+    </div>
+    <footer><span data-zh="仅显示已确认乘坐的航班。副本编号不代表时间顺序。按出发年份、航司及起降机场方向汇总里程，可能含大圆距离估算。各组先四舍五入再相加，可能与总里程直接舍入不同。单班组会显示该班的舍入里程和估算状态。仅显示年份仍无法保证匿名，方向、频次、筛选和版本对比可能暴露近期行程或单班里程。">Only confirmed flights are shown. Copy labels do not indicate travel order. Distance is grouped by departure year, airline and directed route and may include great-circle estimates. Adding rounded groups can differ from rounding the overall sum. A singleton reveals its flight’s rounded distance and estimate status. Year alone cannot ensure anonymity. Direction, frequency, filters and comparing versions may reveal recent trips or individual contributions.</span><a href="__BASE__notices.txt" data-zh="数据与许可">Data &amp; licenses</a></footer>
+  </div>
+</main>
+<script async src="__BASE__atlas.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "AA": "American Airlines", "AC": "Air Canada", "AF": "Air France",
+  "AI": "Air India", "AS": "Alaska Airlines", "AY": "Finnair",
+  "BA": "British Airways", "BR": "EVA Air", "CA": "Air China",
+  "CI": "China Airlines", "CX": "Cathay Pacific", "CZ": "China Southern Airlines",
+  "DL": "Delta Air Lines", "EK": "Emirates", "ET": "Ethiopian Airlines",
+  "EY": "Etihad Airways", "FR": "Ryanair", "HO": "Juneyao Air",
+  "HU": "Hainan Airlines", "HX": "Hong Kong Airlines", "JL": "Japan Airlines",
+  "KE": "Korean Air", "KL": "KLM", "LA": "LATAM Airlines",
+  "LH": "Lufthansa", "MF": "XiamenAir", "MU": "China Eastern Airlines",
+  "NH": "All Nippon Airways", "NZ": "Air New Zealand", "OZ": "Asiana Airlines",
+  "QF": "Qantas", "QR": "Qatar Airways", "SA": "South African Airways",
+  "SQ": "Singapore Airlines", "TG": "Thai Airways", "TK": "Turkish Airlines",
+  "UA": "United Airlines", "VS": "Virgin Atlantic", "WN": "Southwest Airlines",
+  "ZH": "Shenzhen Airlines", "3U": "Sichuan Airlines", "9C": "Spring Airlines"
+}

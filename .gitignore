@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.DS_Store
+
+# Only the reviewed synthetic input belongs in version control.
+/public/
+/.private/
+/.caelum/
+/.caelum-preview
+/.gitnexus/
+*.csv
+*.CSV
+*.tsv
+*.xlsx
+*.mapping.json
+*.log
+.env*
+!/examples/demo.csv
+
+# Local planning notes containing private itinerary examples.
+/openspec/changes/add-flight-atlas/specs/flight-atlas/spec.md
+/openspec/changes/add-flight-atlas/tasks.md

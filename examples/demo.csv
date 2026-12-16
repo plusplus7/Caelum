@@ -1,0 +1,14 @@
+departure_date,departure_airport,arrival_airport,status,airline,distance_km
+2022-01-02,HND,SIN,flown,NH,5300
+2022-02-02,SIN,HND,flown,NH,
+2022-03-02,HND,SIN,flown,SQ,5300
+2023-04-02,HND,SIN,flown,NH,5300
+2022-05-02,SIN,SYD,flown,NH,6300
+2023-06-02,SYD,AKL,flown,QF,2160
+2023-07-02,HND,SFO,flown,UA,8300
+2024-08-02,LHR,HND,flown,BA,9600
+2024-09-02,LHR,JFK,flown,BA,5550
+2024-10-02,HKG,SIN,flown,CX,2560
+2024-11-02,HKG,HND,flown,CX,2900
+2024-12-02,SYD,HND,flown,QF,7820
+2024-12-03,AKL,SFO,flown,NZ,10500

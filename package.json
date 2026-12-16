@@ -1,0 +1,29 @@
+{
+  "name": "caelum-flight-log",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node bin/cli.js build",
+    "dev": "node bin/cli.js dev",
+    "preview": "node bin/cli.js preview",
+    "profile": "node bin/cli.js profile",
+    "profile:local": "node bin/cli.js profile:local",
+    "verify": "node bin/cli.js verify",
+    "guard": "node bin/guard.js",
+    "test": "node --test test/*.test.js",
+    "test:browser": "node test/browser.js"
+  },
+  "dependencies": {
+    "d3-geo": "3.1.2",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.14"
+  }
+}
